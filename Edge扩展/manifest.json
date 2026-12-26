@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "拾题 · 学习通导入助手",
+  "version": "3.1.0",
+  "description": "批量整理已打开的学习通试卷详情，自动去重、核对正确答案，写入本机拾题题库并补充解析。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsFQDozG4dSkUrC2wjSJPX9HuTWCSOAT0q+CoAH0hmntdRJXVGTp+F7uyzZ6xMU3qut72Pjcjk04FOHi0Nch30FZ89bAiQAR4YknUDGqe/Xc4gke9qgATEmRU4L92kWeES7azRu8fBmyBqCQ4Ql0xiepcUqhNJZvn3GVlTG5BE9j9V4NoKZtbs6fWZcB652Irq9sBmQThK4GLSLU8SXRya0RMOHemcGzRxuzYQ5YqI5WdTc1tymwqoZ5dDkucjnAvMCFqT25W0Tnf9Mfr8GV/THYSYxlu630TQkPRmScSy11oCJduFStHM0AsXm1iYn/CotTx/2ITRp2D5cNitRxfHwIDAQAB",
+  "permissions": [
+    "scripting",
+    "storage",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://*.chaoxing.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_title": "拾题 · 整理学习通试卷",
+    "default_icon": "icon.png"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; style-src 'self'; script-src 'self'; connect-src http://127.0.0.1:19638 http://127.0.0.1:19639; object-src 'none'; base-uri 'none'"
+  }
+}

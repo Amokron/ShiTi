@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾题 · 学习通导入助手</title><link rel="stylesheet" href="review.css">
+<script src="shared.js" defer></script><script src="ai.js" defer></script><script src="review.js" defer></script></head>
+<body><header><div class="shell top"><img src="icon.png" width="36" height="36" alt=""><strong>拾题</strong><i></i>学习通导入助手<div class="space"></div><span id="health" role="status">检查连接</span><button class="plain" id="refresh"><svg viewBox="0 0 24 24"><path d="M20 9a8.5 8.5 0 1 0 0 6M20 3v6h-6"/></svg>重新读取</button></div></header>
+<main class="shell">
+<div class="intro"><div><h1>整理试卷</h1><p id="meta">正在读取已打开的学习通页面…</p></div>
+<details id="help"><summary>如何导入？</summary><div>在 Edge 打开已完成的测验、作业或试卷详情，确认页面显示「正确答案」或「参考答案」。多份试卷可以分别打开在不同标签页。<br>点击「重新读取」，核对试卷与科目后导入。页面不显示正确答案时，可以手动核对后补录。含图片的题目请核实题意是否完整。<br>同一科目内，题干和选项相同的题只保留一份。冲突答案不会自动覆盖。<br>首次连接请运行 Windows 文件夹内的「连接Edge.exe」，并退出旧版拾题。</div></details></div>
+<div class="layout"><div class="left">
+<div class="sheet"><div class="tools"><span class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="find" autocomplete="off" placeholder="搜索题干或选项" aria-label="搜索题干或选项"></span>
+<select id="scope" aria-label="筛选试卷"><option>全部试卷</option></select></div>
+<div class="tabs" id="filters"></div>
+<div class="bar"><label><input id="all" type="checkbox">全选筛选结果</label><button id="only" class="link">仅选当前结果</button><span id="count"></span></div>
+<div id="list"></div><div id="pager"></div></div></div>
+<aside>
+<section class="target"><div class="label"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><h2>导入到拾题</h2></div>
+<label for="subject">科目名称</label><input autocomplete="off" id="subject" maxlength="50" placeholder="例如 计算机网络"><small>同名科目会追加题目，并与已有题目去重。</small>
+<label for="group">分组</label><input autocomplete="off" id="group" maxlength="100" placeholder="默认保留各试卷名称">
+<div class="line"></div>
+<label class="toggle"><input id="ai" type="checkbox"><b>自动补充解析与记忆点</b></label>
+<p>自动解析需要本机模型。未安装时可以取消勾选，照常导入并保留原题解析。</p>
+<button id="send" class="primary" disabled>读取中…</button>
+<div hidden id="job" aria-live="polite"><div id="status"></div><progress max="100" value="0"></progress><span id="progress"></span><button id="stop" hidden>停止补充</button></div>
+</section>
+<section id="notice" hidden></section>
+<div class="privacy"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 6 8 11 8-5 8-11V5ZM8 11l3 3 5-5"/></svg>仅在本机处理，不上传题目<br>不修改或提交学习通作答</div>
+</aside></div></main>
+<dialog id="edit"><form id="editor"><div class="label"><h2>核对题目</h2><div class="space"></div><button id="cancel" type="button">关闭</button></div><p id="reason"></p>
+<label>题干<textarea id="stem" rows="3" required maxlength="6000"></textarea></label>
+<label>选项 · 每行一个，简答题留空<textarea id="options" rows="5"></textarea></label>
+<label>正确答案 · 选择题填写字母，简答题分行填写<textarea id="answer" rows="2" required maxlength="12000"></textarea></label>
+<div id="editError" role="alert"></div><button class="primary" type="submit">已核对，保存修改</button></form></dialog>
+</body></html>

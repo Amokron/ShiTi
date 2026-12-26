@@ -1,0 +1,11 @@
+﻿<!doctype html><meta charset="utf-8"><title>Shiti test</title><body><div id="main">Ready</div><script>
+window.shitiImport=function(data){
+let state=JSON.parse(localStorage.getItem('qa-only')||'{}'),n=0;
+for(let q of data.rows){
+ const id=JSON.stringify([data.subject,q.q,q.o,q.a]);
+ if(!state[id]){n++;state[id]=true}
+}
+localStorage.setItem('qa-only',JSON.stringify(state));
+return {ok:true,added:n,skipped:data.rows.length-n,updated:0,conflicts:0,echo:data.subject,first:data.rows[0].q.slice(0,80),n:data.rows.length};
+}
+</script>

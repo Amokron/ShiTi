@@ -1,0 +1,1 @@
+(()=>{if(!/(?:正确答案|参考答案|我的答案|标准答案|答案解析|试卷详情|【单选题】|【多选题】)/.test(document.body?.innerText||''))return null;return ShitiParser.scan(document)})();

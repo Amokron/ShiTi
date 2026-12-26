@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.csv text eol=crlf
+/本地解析/models/** -text

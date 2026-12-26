@@ -1,0 +1,1 @@
+{"model_format":"gguf","model_family":"qwen3","model_families":["qwen3"],"model_type":"4.0B","file_type":"Q4_K_M","architecture":"amd64","os":"linux","rootfs":{"type":"layers","diff_ids":["sha256:7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"]}}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f6fc"><title>拾题 · 离线练习室</title>
+<style>/*STYLE*/</style></head>
+<body><div id="warning" hidden>暂时无法写入浏览器存储，请在题库管理中导出备份后再关闭。</div>
+<header><div id="top" class="wrap row"></div></header>
+<main class="wrap" id="main"></main>
+<dialog id="modal"></dialog><div id="toast" role="status"></div>
+<template id="scene"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" aria-hidden="true" preserveAspectRatio="xMaxYMax slice" class="alpine">
+<defs>
+ <linearGradient id="atmo" x2="0.22" y2="1"><stop stop-color="#c4dafe"/><stop offset=".58" stop-color="#e2ecff"/><stop offset=".84" stop-color="#eae3ff"/><stop offset="1" stop-color="#d0d4fa"/></linearGradient>
+ <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#c3d9ff"/><stop offset=".25" stop-color="#dde8ff"/><stop offset="1" stop-color="#7a9ae1"/></linearGradient>
+ <linearGradient id="ridge" x2=".3" y2=".9"><stop stop-color="#9cb9fa"/><stop offset="1" stop-color="#6d86da"/></linearGradient>
+ <linearGradient id="rock" x2=".65" y2=".85"><stop stop-color="#657bc7"/><stop offset="1" stop-color="#293f87"/></linearGradient>
+ <linearGradient id="wing" x1=".2" x2=".9" y2=".65"><stop stop-color="#fff"/><stop offset="1" stop-color="#bdd4ff"/></linearGradient>
+ <linearGradient id="fold" x2=".8" y2=".4"><stop stop-color="#4658da"/><stop offset="1" stop-color="#658aff"/></linearGradient>
+ <radialGradient id="shine"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <path id="fir" d="M0 0l-3 10h1l-3 7h2l-4 7h3l-5 9H9l-5-9h3l-4-7h2l-3-7h1Z"/>
+ <g id="forest"><use href="#fir" transform="translate(0 1) scale(.52)"/><use href="#fir" transform="translate(7 -8) scale(.8)"/><use href="#fir" transform="translate(16 -3) scale(.65)"/><use href="#fir" transform="translate(22 1) scale(.5)"/><use href="#fir" transform="translate(29 -13) scale(.97)"/><use href="#fir" transform="translate(39 -1) scale(.6)"/></g>
+ <g id="glint"><path d="M0-8Q0 0 7 0 0 0 0 8 0 0-7 0 0 0 0-8Z" fill="white"/></g>
+</defs>
+<path fill="url(#atmo)" d="M0 0H720V260H0z"/>
+<circle cx="538" cy="137" r="123" fill="url(#shine)"/><circle cx="538" cy="137" r="42" fill="#fff" opacity=".83"/>
+<g fill="#fff" opacity=".66" class="clouds">
+<path d="M227 98q18-9 32-8 9-14 25-9 21-30 49-2 16-3 25 9 23-1 32 8zM593 86q14-6 21-6 17-29 40-12 14-2 23 9l27 7zM94 140q10-9 26-8 4-13 21-14 11-14 29-1 20-3 27 11l41 8z"/>
+</g>
+<path d="M0 166l96-47 36 10 47-12 34 27 66-28 35 16 26-10 42 31 44-40 19 12 27-19 20 8 33 33 23-18 32 4 34-22 76 31 50 24v44H0Z" fill="#b8c8f7"/>
+<path d="M0 177l112-38 38 5 51-15 46 30 38-17 43-3 35-28 18 8 34-30 16 14 16 3 38 37 30 13 38-15 21-13 28-6 26-18 51 11 51-25v106H0Z" fill="url(#ridge)"/>
+<path d="M255 157l59-13 29-21 20-12 17 8 35-30 16 14 16 3 32 31-23-13-17-11-7 4-17-19-7 21-12-2-17 14-15-11-19 18-7-2-19 16ZM542 147l36-21 23-5 27-17 24 5-19 3-4-4-12 10-15 10-14 2Z" fill="#eff5ff"/>
+<path d="M335 153l33-24 10 6 22-18 11 2 4-21 4 31 23 11 29 31-48-19-22 6-23-6-30 14Z" fill="#c2d7fc"/>
+<path d="M0 183l134-27 35-6 44-4 45 19 25-6 34 13 23-6 45 11 15-5 45 10 40-18 25 5 57-24 26 6 49-27 78 15v60H0Z" fill="#8da6ea"/>
+<path d="M0 198l113-38 63 16 52-18 27 8 65 11 62 17 67-7 23-7 48 1 35-10 43-3 48-14 59-8 15 4v71H0Z" fill="#627ed3"/>
+<path d="M0 195h720v65H0Z" fill="url(#lake)"/>
+<path d="M0 195h395l-113 14 42 3-144 32-173 1zm468 0h252v65H512l47-15-44-2 104-18-143-12 58-3-90-7z" fill="#809ce2" opacity=".44"/>
+<path d="M221 196h301l-73 2 48 3-126 2 43-2-188-1zm93 23h169l-92 3zm-14 17h76l-50 2zm159-26h58l-42 2zm-25 33h55l-37 2z" fill="#fff" opacity=".8"/>
+<path d="M0 155l118 12 48 28 74 14 32 13 59 7-164 5L0 260Z" fill="#4b65b3"/>
+<g fill="#425ba3">
+ <use href="#forest" transform="translate(570 179) scale(.61)"/><use href="#forest" transform="translate(598 172) scale(.79)"/><use href="#forest" transform="translate(635 160)"/><use href="#forest" transform="translate(679 146) scale(1.32)"/>
+ <path d="M720 156l-62 16-45 9-53 7-24 7-28 7 82 5 130-4Z"/>
+</g>
+<g fill="#304985">
+ <use href="#forest" transform="translate(564 216) scale(.84)"/><use href="#forest" transform="translate(597 204) scale(1.03)"/><use href="#forest" transform="translate(640 184) scale(1.33)"/><use href="#forest" transform="translate(683 179) scale(1.61)"/>
+ <path d="M720 190l-25 4-14 3-37 12-16 5-41 4-33 9-41 4 74 8 133 2z"/>
+</g>
+<path fill="url(#rock)" d="M720 214l-83 18-50 6-43 13-62 9h238z"/>
+<g fill="#243971"><use href="#fir" transform="translate(710 155) scale(3.8)"/><use href="#fir" transform="translate(663 197) scale(2.23)"/><use href="#fir" transform="translate(620 225) scale(1.5)"/></g>
+<path d="M178 137C243 128 275 152 314 107S308 42 300 72s42 65 114 3" stroke="#698cd9" opacity=".95" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="5 8" fill="none" class="trail"/>
+<g class="jet"><path d="M393 56 524 19 466 114 439 77Z" fill="url(#fold)"/><path d="M393 56 524 19 431 71Z" fill="#fff"/><path d="M431 71 524 19 443 81 432 99Z" fill="#98aff7"/><path d="M443 81 432 99 455 92Z" fill="#2746a3"/><path d="M443 81 524 19 466 114Z" fill="url(#wing)"/><path d="M445 81 522 20 466 114Z" fill="url(#fold)" opacity=".98"/></g>
+<g class="spark"><use href="#glint" x="579" y="53"/><use href="#glint" x="365" y="41"/><use href="#glint" x="512" y="90"/><use href="#glint" x="396" y="217"/></g>
+</svg>
+</template>
+<script id="rationales" type="application/json">__EXPLAIN__</script>
+<script id="seed" type="application/json">__BANK__</script>
+<script>/*APP*/</script></body></html>
